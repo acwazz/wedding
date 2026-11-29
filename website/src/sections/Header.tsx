@@ -23,10 +23,10 @@ function Header() {
 
   return (
     <header
-      class={`sticky top-0 z-50 transition-colors duration-300 ${
+      class={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled()
-          ? "border-b border-border/50 bg-background/80 backdrop-blur-md"
-          : "bg-gradient-to-b from-background/80 to-transparent"
+          ? "border-b border-border/50 bg-background/85 shadow-[0_1px_12px_rgba(14,22,24,0.06)] backdrop-blur-md"
+          : "bg-gradient-to-b from-background/90 via-background/50 to-transparent"
       }`}
     >
       <div class="mx-auto flex h-20 max-w-5xl items-center justify-between px-6">
@@ -38,6 +38,9 @@ function Header() {
           <img
             src={monogramUrl}
             alt="&"
+            width={192}
+            height={162}
+            decoding="async"
             class="mx-1 inline-block h-[calc(1.43em+5.2px)] w-auto align-middle"
           />{" "}
           Emanuele
@@ -63,7 +66,7 @@ function Header() {
             aria-expanded={open()}
             aria-controls="mobile-nav"
             aria-label={open() ? "Chiudi menu" : "Apri menu"}
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground md:hidden"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground md:hidden"
           >
             <Show when={open()} fallback={<Menu class="h-6 w-6" />}>
               <X class="h-6 w-6" />

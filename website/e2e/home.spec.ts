@@ -246,3 +246,66 @@ test("declining disables guest counter", async ({ page }) => {
   await expect(plus).toBeDisabled();
   await expect(guests).toHaveText("0");
 });
+
+test("hero date and venue stay on a single line across resolutions", async ({
+  page,
+}) => {
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 375, height: 812 },
+    { width: 768, height: 1024 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(size);
+    await open(page);
+    const singleLine = await page.evaluate(() => {
+      const p = Array.from(document.querySelectorAll("#hero p")).find((el) =>
+        el.textContent?.includes("Sabato 10 aprile 2027"),
+      );
+      if (!(p instanceof HTMLElement)) return false;
+      const range = document.createRange();
+      range.selectNodeContents(p);
+      const tops = Array.from(range.getClientRects()).map((r) => r.top);
+      if (tops.length === 0) return false;
+      const verticalSpread = Math.max(...tops) - Math.min(...tops);
+      return (
+        verticalSpread < 6 &&
+        p.scrollWidth <= p.clientWidth + 1 &&
+        p.getBoundingClientRect().right <= document.documentElement.clientWidth
+      );
+    });
+    expect(singleLine).toBe(true);
+  }
+});
+
+test("hero uses responsive optimized picture sources", async ({ page }) => {
+  await open(page);
+  const info = await page.evaluate(() => {
+    const picture = document.querySelector("#hero picture");
+    const img = picture?.querySelector("img");
+    const avif = picture?.querySelector('source[type="image/avif"]');
+    const webp = picture?.querySelector('source[type="image/webp"]');
+    return {
+      hasPicture: Boolean(picture),
+      hasAvif: Boolean(avif?.getAttribute("srcset")),
+      hasWebp: Boolean(webp?.getAttribute("srcset")),
+      currentSrc: img?.currentSrc ?? "",
+    };
+  });
+  expect(info.hasPicture).toBe(true);
+  expect(info.hasAvif).toBe(true);
+  expect(info.hasWebp).toBe(true);
+  expect(info.currentSrc).toMatch(/\.(avif|webp)(\?|$)/);
+});
+
+test("info utili icons have no colored background", async ({ page }) => {
+  await open(page);
+  const allTransparent = await page.evaluate(() => {
+    const icons = document.querySelectorAll("#info-utili .card-icon");
+    return Array.from(icons).every(
+      (el) => getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)",
+    );
+  });
+  expect(allTransparent).toBe(true);
+});

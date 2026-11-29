@@ -20,7 +20,10 @@ function InfoUtili() {
   onCleanup(() => clearTimeout(copyTimer));
 
   return (
-    <section id="info-utili" class="scroll-mt-24 bg-background py-24 md:py-32">
+    <section
+      id="info-utili"
+      class="scroll-mt-24 border-t border-border/40 bg-secondary/20 py-24 md:py-32"
+    >
       <div class="mx-auto max-w-4xl px-6">
         <div class="mb-16 text-center">
           <p class="font-sans text-sm font-medium uppercase tracking-[0.2em] text-accent">
@@ -29,10 +32,11 @@ function InfoUtili() {
           <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">
             Info utili
           </h2>
+          <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
-          <div class="rounded-2xl border border-border bg-card p-8 shadow-sm">
+          <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">
             <div class="flex items-center gap-4">
               <InfoIcon icon={Shirt} />
               <h3 class="font-serif text-2xl font-medium text-foreground">
@@ -46,7 +50,7 @@ function InfoUtili() {
               u &lt;3
             </p>
           </div>
-          <div class="rounded-2xl border border-border bg-card p-8 shadow-sm">
+          <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">
             <div class="flex items-center gap-4">
               <InfoIcon icon={Gem} />
               <h3 class="font-serif text-2xl font-medium text-foreground">
@@ -58,15 +62,15 @@ function InfoUtili() {
               ginocchia a terra.
             </p>
           </div>
-          <div class="rounded-2xl border border-border bg-card p-8 shadow-sm">
+          <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8 md:col-span-2">
             <div class="flex items-center gap-4">
               <InfoIcon icon={Landmark} />
               <h3 class="font-serif text-2xl font-medium text-foreground">
                 IBAN
               </h3>
             </div>
-            <div class="mt-3 flex items-center justify-between gap-4">
-              <code class="break-all font-mono text-sm text-muted-foreground">
+            <div class="mt-4 flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-secondary/15 px-4 py-3">
+              <code class="break-all font-mono text-sm text-foreground/80">
                 {IBAN}
               </code>
               <button
@@ -82,7 +86,7 @@ function InfoUtili() {
                     setIbanCopied(false);
                   }
                 }}
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
               >
                 <Show when={ibanCopied()} fallback={<Copy size={16} />}>
                   <Check size={16} />
@@ -92,7 +96,7 @@ function InfoUtili() {
           </div>
         </div>
 
-        <div class="mt-6 rounded-2xl border border-border bg-card p-8 shadow-sm">
+        <div class="mt-6 rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">
           <div class="flex items-center gap-4">
             <InfoIcon icon={MapPin} />
             <h3 class="font-serif text-2xl font-medium text-foreground">

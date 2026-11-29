@@ -25,6 +25,7 @@ build/
 logs/
 
 # Editor / OS
+.opencode/
 .vscode/*
 !.vscode/extensions.json
 .idea/

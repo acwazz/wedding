@@ -1,8 +1,17 @@
 # Active Context
 
-> Last updated: 2026-09-17
+> Last updated: 2026-11-29
 
 ## Current state
+- **Icon petrol backgrounds removed & visual polish (2026-11-29, session 11)**:
+  - Removed `bg-primary/10` from [InfoIcon.tsx](file:///home/acwazz/Scrivania/personal/wedding/website/src/components/InfoIcon.tsx) (`h-9 w-9`, `stroke-width={1.75}`) and [Rsvp.tsx](file:///home/acwazz/Scrivania/personal/wedding/website/src/sections/Rsvp.tsx) success Heart badge (`border border-border/80`).
+  - Visual polish across sections: vertical gradient overlay + frosted glass secondary CTA in `Hero.tsx`; gold hairline dividers (`w-12 bg-accent/50`) under section headings; `bg-secondary/20 border-t` on `InfoUtili` to separate from `Program`, `md:col-span-2` on IBAN card to eliminate empty grid cell on desktop, subtle card hover shadow & tighter mobile padding (`p-6 sm:p-8`); smoother `Header.tsx` scroll shadow & 44px mobile menu button.
+  - Verified: typecheck+lint clean, `vite build` OK (19.72 kB gzip JS, 7.64 kB gzip CSS), e2e `enabled` project **17/17** passed (including new `info utili icons have no colored background` test); `disabled` project (port 5174) hit an external process already bound to `:5174`.
+- **Hero single-line subtitle, image compression & mobile-first optimizations (2026-11-29, session 10)**:
+  - `Hero.tsx`: removed `max-w-md` and applied `whitespace-nowrap text-[clamp(0.75rem,3.4vw,1.25rem)]` with `mx-1.5 sm:mx-3` around `·` so `"Sabato 10 aprile 2027 · Villa Grant, Roma"` stays on a single line from 320px up to desktop without overflow.
+  - Hero image: replaced 3.9 MB `hero.png` in bundle with responsive `<picture>` (`800w` + `1537w` in AVIF 123K/367K + WebP 134K/471K + JPEG 480K fallback, `sizes="100vw"`, `decoding="async"`, `fetchpriority="high"`, accurate `1537×1023` dimensions). `hero.png` kept as unbundled lossless master.
+  - Mobile-first polish: `min-h-svh` on Hero; non-render-blocking Google Fonts (`preload` + `media="print" onload="this.media='all'"` + `<noscript>`) in `index.html`; explicit `width={192} height={162}` + `decoding="async"` on Header/Footer monograms (`loading="lazy"` on Footer); `public/_headers` for immutable `/assets/*` caching on Cloudflare Workers Assets.
+  - Verified: TDD red→green, e2e **17/17** (2 new hero tests), typecheck+lint clean, vite build OK (19.49 kB gzip JS, 7.06 kB gzip CSS). Unreleased — ships with the next `website-*` tag.
 - **App.tsx reorganized into sections/ + components/ (2026-09-17, session 9)**:
   the 822-line `website/src/App.tsx` was split — pure refactor, zero behavior
   change, code moved verbatim. New layout: `src/sections/` (Header, Hero,

@@ -78,13 +78,17 @@ function Rsvp() {
   }
 
   return (
-    <section id="rsvp" class="scroll-mt-24 bg-secondary/40 py-24 md:py-32">
+    <section
+      id="rsvp"
+      class="scroll-mt-24 border-t border-border/40 bg-secondary/45 py-24 md:py-32"
+    >
       <div class="mx-auto max-w-2xl px-6">
         <div class="mb-12 text-center">
           <p class="font-sans text-sm font-medium uppercase tracking-[0.2em] text-accent">
             Conferma presenza
           </p>
           <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">RSVP</h2>
+          <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
           <p class="mx-auto mt-4 max-w-lg font-sans font-light leading-relaxed text-muted-foreground">
             Ti aspettiamo! Per aiutarci nell&apos;organizzazione, conferma la
             tua partecipazione entro il 15 febbraio 2027.
@@ -92,9 +96,9 @@ function Rsvp() {
         </div>
 
         {status() === "success" ? (
-          <div class="rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
-            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-              <Heart class="h-8 w-8 text-primary" />
+          <div class="rounded-2xl border border-border/80 bg-card p-8 text-center shadow-sm sm:p-10">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border/80 text-primary">
+              <Heart class="h-7 w-7 text-primary" />
             </div>
             <h3 class="mt-6 font-serif text-2xl font-medium text-foreground">
               Grazie per la tua risposta!
@@ -113,7 +117,7 @@ function Rsvp() {
         ) : (
           <form
             onsubmit={handleSubmit}
-            class="rounded-2xl border border-border bg-card p-8 shadow-sm md:p-12"
+            class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm sm:p-8 md:p-12"
             noValidate
           >
             {status() === "error" && (
@@ -257,7 +261,7 @@ function Rsvp() {
               <button
                 type="submit"
                 disabled={status() === "submitting"}
-                class="mt-10 w-full rounded-full bg-primary px-8 py-4 font-sans text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                class="mt-10 w-full rounded-full bg-primary px-8 py-4 font-sans text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status() === "submitting"
                   ? "Invio in corso…"

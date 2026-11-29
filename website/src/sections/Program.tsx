@@ -74,10 +74,11 @@ function Program() {
           <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">
             Programma
           </h2>
+          <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
         </div>
 
         <div class="relative">
-          <div class="absolute left-6 top-0 bottom-0 w-px bg-border md:left-1/2 md:-translate-x-px" />
+          <div class="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-border/30 via-border to-border/30 md:left-1/2 md:-translate-x-px" />
           <ul class="space-y-10 md:space-y-14">
             <For each={schedule}>
               {(item, index) => (
