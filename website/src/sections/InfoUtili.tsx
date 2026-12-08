@@ -2,6 +2,9 @@ import { Show, createSignal, onCleanup } from "solid-js";
 import Copy from "lucide-solid/icons/copy";
 import Check from "lucide-solid/icons/check";
 import Shirt from "lucide-solid/icons/shirt";
+import Palette from "lucide-solid/icons/palette";
+import Footprints from "lucide-solid/icons/footprints";
+import Wind from "lucide-solid/icons/wind";
 import Gem from "lucide-solid/icons/gem";
 import Landmark from "lucide-solid/icons/landmark";
 import MapPin from "lucide-solid/icons/map-pin";
@@ -35,44 +38,106 @@ function InfoUtili() {
           <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
         </div>
 
-        <div class="grid gap-6 md:grid-cols-2">
-          <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">
-            <div class="flex items-center gap-4">
-              <InfoIcon icon={Shirt} />
-              <h3 class="font-serif text-2xl font-medium text-foreground">
-                Dress code
-              </h3>
-            </div>
-            <p class="mt-3 font-sans font-light leading-relaxed text-muted-foreground">
-              Abbiamo deciso di non scegliere una palette precisa, vogliamo che
-              vi sentiate belli ed eleganti. Ma abbiamo un paio di richieste:
-              niente abiti bianchi e no magliette a maniche corte! Grazie, love
-              u &lt;3
+        <div class="mb-12 rounded-2xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
+          <div class="mb-8 text-center">
+            <h3 class="font-serif text-2xl font-medium text-foreground md:text-3xl">
+              Dress Code: Eleganza rilassata
+            </h3>
+            <p class="mx-auto mt-3 max-w-xl font-sans font-light leading-relaxed text-muted-foreground">
+              Vogliamo che vi sentiate bellissimi, ma anche comodi per mangiare,
+              bere e ballare fino a tardi!
             </p>
           </div>
-          <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">
-            <div class="flex items-center gap-4">
-              <InfoIcon icon={Gem} />
-              <h3 class="font-serif text-2xl font-medium text-foreground">
-                No proposte di matrimonio
-              </h3>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="rounded-xl border border-border/60 bg-background/60 p-5">
+              <div class="flex items-center gap-4">
+                <InfoIcon icon={Shirt} />
+                <h4 class="font-serif text-xl font-medium text-foreground">
+                  Lo stile
+                </h4>
+              </div>
+              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+                Elegante / Cocktail. Abito per lui (cravatta benvenuta, ma non
+                obbligatoria!), abito lungo, midi o tailleur per lei.
+              </p>
             </div>
-            <p class="mt-3 font-sans font-light leading-relaxed text-muted-foreground">
-              La giornata è dedicata a noi: lasciate a casa l&apos;anello e le
-              ginocchia a terra.
-            </p>
+            <div class="rounded-xl border border-border/60 bg-background/60 p-5">
+              <div class="flex items-center gap-4">
+                <InfoIcon icon={Palette} />
+                <h4 class="font-serif text-xl font-medium text-foreground">
+                  Colori off-limits
+                </h4>
+              </div>
+              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+                Lasciamo il bianco (e tutte le sue sfumature: avorio, panna,
+                champagne, giallino, lillino, rosino) esclusivamente alla sposa.
+              </p>
+            </div>
+            <div class="rounded-xl border border-border/60 bg-background/60 p-5">
+              <div class="flex items-center gap-4">
+                <InfoIcon icon={Footprints} />
+                <h4 class="font-serif text-xl font-medium text-foreground">
+                  Questione scarpe
+                </h4>
+              </div>
+              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+                Parte della festa si svolgerà nel giardino e sul prato della
+                villa. Tacchi larghi, zeppe o salvatacchi sono altamente
+                consigliati rispetto ai tacchi a spillo!
+              </p>
+            </div>
+            <div class="rounded-xl border border-border/60 bg-background/60 p-5">
+              <div class="flex items-center gap-4">
+                <InfoIcon icon={Wind} />
+                <h4 class="font-serif text-xl font-medium text-foreground">
+                  Cambio d&apos;aria
+                </h4>
+              </div>
+              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+                Iniziamo a mezzogiorno sotto il sole, ma finiremo di sera:
+                ricordate di portare un coprispalle, una giacca leggera o una
+                stola per quando calerà la temperatura.
+              </p>
+            </div>
+            <div class="rounded-xl border border-border/60 bg-background/60 p-5 md:col-span-2">
+              <div class="flex items-center gap-4">
+                <InfoIcon icon={Gem} />
+                <h4 class="font-serif text-xl font-medium text-foreground">
+                  La regola d&apos;oro
+                </h4>
+              </div>
+              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+                Niente proposte di matrimonio a sorpresa durante la nostra
+                festa!
+              </p>
+            </div>
           </div>
-          <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8 md:col-span-2">
-            <div class="flex items-center gap-4">
-              <InfoIcon icon={Landmark} />
-              <h3 class="font-serif text-2xl font-medium text-foreground">
-                IBAN
-              </h3>
-            </div>
-            <div class="mt-4 flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-secondary/15 px-4 py-3">
-              <code class="break-all font-mono text-sm text-foreground/80">
-                {IBAN}
-              </code>
+        </div>
+
+        <div class="rounded-2xl border border-border/80 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8">
+          <div class="flex items-center gap-4">
+            <InfoIcon icon={Landmark} />
+            <h3 class="font-serif text-2xl font-medium text-foreground">
+              Lista Nozze / IBAN
+            </h3>
+          </div>
+          <p class="mt-3 font-sans font-light leading-relaxed text-muted-foreground">
+            La vostra presenza a festeggiare con noi è già il regalo più grande.
+            Se però volete contribuire ai nostri progetti futuri (e al nostro
+            viaggio di nozze), potete farlo qui:
+          </p>
+          <div class="mt-4 space-y-2 rounded-xl border border-border/60 bg-secondary/15 px-4 py-4 font-sans text-sm">
+            <p class="text-foreground/90">
+              <span class="font-medium text-foreground">Intestatari:</span>{" "}
+              Emanuele Addis e Licia Perillo
+            </p>
+            <div class="flex items-center justify-between gap-4">
+              <p class="text-foreground/90">
+                <span class="font-medium text-foreground">IBAN:</span>{" "}
+                <code class="break-all font-mono text-sm text-foreground/80">
+                  {IBAN}
+                </code>
+              </p>
               <button
                 type="button"
                 aria-label="Copia IBAN"
@@ -93,6 +158,10 @@ function InfoUtili() {
                 </Show>
               </button>
             </div>
+            <p class="text-foreground/90">
+              <span class="font-medium text-foreground">Causale:</span> Regalo
+              matrimonio Licia ed Emanuele
+            </p>
           </div>
         </div>
 

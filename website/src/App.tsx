@@ -1,5 +1,6 @@
 import { onMount } from "solid-js";
 
+import Faq from "@/sections/Faq";
 import Footer from "@/sections/Footer";
 import Header from "@/sections/Header";
 import Hero from "@/sections/Hero";
@@ -18,6 +19,7 @@ function App() {
         <Hero />
         <Program />
         <InfoUtili />
+        <Faq />
         <Rsvp />
       </main>
       <Footer />

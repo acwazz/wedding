@@ -1,8 +1,14 @@
 # Active Context
 
-> Last updated: 2026-11-29
+> Last updated: 2026-12-08
 
 ## Current state
+- **Content & RSVP refresh (2026-12-08)**:
+  - `Program.tsx`: added initial `11:30` "Accoglienza ospiti" entry before `12:00` Cerimonia.
+  - `InfoUtili.tsx`: updated Dress Code to "Dress Code: Eleganza rilassata" with 5 cards (Lo stile, Colori off-limits, Questione scarpe, Cambio d'aria, La regola d'oro) and updated Lista Nozze / IBAN with intro text, Intestatari, IBAN + copy button, and Causale.
+  - `Faq.tsx` + `Header.tsx` + `App.tsx`: added new FAQ accordion section (`#faq`) with 6 Q&As and header nav link.
+  - `Rsvp.tsx` + `backend/src/main.py`: updated RSVP subtitle and fields (`fullName`, `attending`, `adults` 1–4, `children` 0–3, `childrenNotes`, `dietaryNotes`, `song`), plus updated `backend/tests/test_main.py`, `website/e2e/home.spec.ts`, and `website/e2e/disabled.spec.ts`.
+  - Note: `bun`, `uv`, `node` were not available on PATH in this environment, so tests/build were not executed here.
 - **`website-0.5.0` RELEASED (2026-11-29, run 46292112792 green)**: sessions 10+11
   shipped together in commit f9388c8; live-verified (apex 200, `/invito` 307, new
   bundle `index-G96iAOqb.js` with hero AVIF picture + disabled-form banner,

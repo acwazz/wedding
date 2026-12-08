@@ -16,18 +16,18 @@ test("RSVP form is disabled when built with VITE_RSVP_ENABLED=false", async ({
   await expect(page.getByRole("status")).toContainText(
     "A breve potrai confermare la tua presenza. Torna a trovarci presto!",
   );
-  await expect(page.locator("#firstName")).toBeDisabled();
-  await expect(page.locator("#lastName")).toBeDisabled();
-  await expect(page.locator("#notes")).toBeDisabled();
+  await expect(page.locator("#fullName")).toBeDisabled();
+  await expect(page.locator("#adults")).toBeDisabled();
+  await expect(page.locator("#children")).toBeDisabled();
+  await expect(page.locator("#childrenNotes")).toBeDisabled();
+  await expect(page.locator("#dietaryNotes")).toBeDisabled();
+  await expect(page.locator("#song")).toBeDisabled();
   await expect(
     page.locator('input[name="attending"][value="yes"]'),
   ).toBeDisabled();
   await expect(
     page.locator('input[name="attending"][value="no"]'),
   ).toBeDisabled();
-  await expect(page.locator("#guests")).toHaveText("0");
-  await expect(page.getByRole("button", { name: "Diminuisci" })).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Aumenta" })).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "Invia conferma" }),
   ).toBeDisabled();

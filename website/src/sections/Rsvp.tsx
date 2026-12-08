@@ -2,22 +2,22 @@ import { createSignal } from "solid-js";
 import { createStore } from "solid-js/store";
 import Heart from "lucide-solid/icons/heart";
 
-import Counter from "@/components/Counter";
-
 const RSVP_ENDPOINT =
   import.meta.env["VITE_RSVP_ENDPOINT"] || "http://localhost:8787/rsvp";
 
-const RSVP_ENABLED = import.meta.env["VITE_RSVP_ENABLED"] !== "false";
+const RSVP_ENABLED = import.meta.env["VITE_RSVP_ENABLED"] === "true";
 
 type Attending = "yes" | "no" | "";
 
 function Rsvp() {
   const [form, setForm] = createStore({
-    firstName: "",
-    lastName: "",
+    fullName: "",
     attending: "" as Attending,
-    guests: 0,
-    notes: "",
+    adults: 1,
+    children: 0,
+    childrenNotes: "",
+    dietaryNotes: "",
+    song: "",
   });
   const [status, setStatus] = createSignal<
     "idle" | "submitting" | "success" | "error"
@@ -28,7 +28,7 @@ function Rsvp() {
 
   async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
-    if (!form.firstName.trim() || !form.lastName.trim()) {
+    if (!form.fullName.trim()) {
       setStatus("error");
       setErrorMsg("Per favore, inserisci nome e cognome.");
       return;
@@ -38,11 +38,6 @@ function Rsvp() {
       setErrorMsg("Per favore, conferma se parteciperai o meno.");
       return;
     }
-    if (isAttending() && (form.guests < 1 || form.guests > 15)) {
-      setStatus("error");
-      setErrorMsg("Il numero totale deve essere tra 1 e 15.");
-      return;
-    }
     setStatus("submitting");
     setErrorMsg("");
     try {
@@ -50,11 +45,13 @@ function Rsvp() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          firstName: form.firstName,
-          lastName: form.lastName,
+          fullName: form.fullName,
           attending: form.attending,
-          guests: form.guests,
-          notes: form.notes,
+          adults: isAttending() ? form.adults : 0,
+          children: isAttending() ? form.children : 0,
+          childrenNotes: form.childrenNotes,
+          dietaryNotes: form.dietaryNotes,
+          song: form.song,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
@@ -67,11 +64,13 @@ function Rsvp() {
 
   function handleReset() {
     setForm({
-      firstName: "",
-      lastName: "",
+      fullName: "",
       attending: "",
-      guests: 0,
-      notes: "",
+      adults: 1,
+      children: 0,
+      childrenNotes: "",
+      dietaryNotes: "",
+      song: "",
     });
     setStatus("idle");
     setErrorMsg("");
@@ -90,8 +89,8 @@ function Rsvp() {
           <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">RSVP</h2>
           <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
           <p class="mx-auto mt-4 max-w-lg font-sans font-light leading-relaxed text-muted-foreground">
-            Ti aspettiamo! Per aiutarci nell&apos;organizzazione, conferma la
-            tua partecipazione entro il 15 febbraio 2027.
+            Vi chiediamo di darci conferma entro il 15 Febbraio 2027 per
+            organizzare tutto al meglio.
           </p>
         </div>
 
@@ -140,46 +139,27 @@ function Rsvp() {
             )}
 
             <fieldset disabled={!RSVP_ENABLED}>
-              <div class="grid gap-6 md:grid-cols-2">
-                <div class="space-y-2">
-                  <label
-                    for="firstName"
-                    class="block font-sans text-sm font-medium text-foreground"
-                  >
-                    Nome
-                  </label>
-                  <input
-                    id="firstName"
-                    type="text"
-                    value={form.firstName}
-                    onInput={(e) => setForm("firstName", e.currentTarget.value)}
-                    class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
-                    placeholder="Il tuo nome"
-                    required
-                  />
-                </div>
-                <div class="space-y-2">
-                  <label
-                    for="lastName"
-                    class="block font-sans text-sm font-medium text-foreground"
-                  >
-                    Cognome
-                  </label>
-                  <input
-                    id="lastName"
-                    type="text"
-                    value={form.lastName}
-                    onInput={(e) => setForm("lastName", e.currentTarget.value)}
-                    class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
-                    placeholder="Il tuo cognome"
-                    required
-                  />
-                </div>
+              <div class="space-y-2">
+                <label
+                  for="fullName"
+                  class="block font-sans text-sm font-medium text-foreground"
+                >
+                  Nome e Cognome
+                </label>
+                <input
+                  id="fullName"
+                  type="text"
+                  value={form.fullName}
+                  onInput={(e) => setForm("fullName", e.currentTarget.value)}
+                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  placeholder="Es. Mario Rossi"
+                  required
+                />
               </div>
 
               <fieldset class="mt-8 space-y-3">
                 <legend class="block font-sans text-sm font-medium text-foreground">
-                  Parteciperai alla celebrazione?
+                  Parteciperai?
                 </legend>
                 <div class="flex flex-wrap gap-4">
                   <label class="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-background px-5 py-3 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
@@ -194,7 +174,7 @@ function Rsvp() {
                       class="h-4 w-4 accent-primary"
                     />
                     <span class="font-sans text-sm text-foreground">
-                      Sarò presente
+                      Sì, non vedo l&apos;ora!
                     </span>
                   </label>
                   <label class="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-background px-5 py-3 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
@@ -203,58 +183,124 @@ function Rsvp() {
                       name="attending"
                       value="no"
                       checked={form.attending === "no"}
-                      onChange={(e) => {
-                        setForm(
-                          "attending",
-                          e.currentTarget.value as Attending,
-                        );
-                        setForm("guests", 0);
-                      }}
+                      onChange={(e) =>
+                        setForm("attending", e.currentTarget.value as Attending)
+                      }
                       class="h-4 w-4 accent-primary"
                     />
                     <span class="font-sans text-sm text-foreground">
-                      Non potrò esserci
+                      Purtroppo non potrò esserci
                     </span>
                   </label>
                 </div>
               </fieldset>
 
-              <div class="mt-8 space-y-2">
-                <span
-                  id="guests-label"
-                  class="block font-sans text-sm font-medium text-foreground"
-                >
-                  Saremo in
-                </span>
-                <Counter
-                  id="guests"
-                  labelId="guests-label"
-                  value={form.guests}
-                  min={0}
-                  max={15}
-                  disabled={!isAttending()}
-                  onValueChange={(guests) => setForm("guests", guests)}
-                />
-                <p class="font-sans text-xs text-muted-foreground">
-                  Numero totale di persone, te compreso: da 1 a 15. Inserisci 1
-                  se verrai da solo/a.
-                </p>
+              <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <div class="space-y-2">
+                  <label
+                    for="adults"
+                    class="block font-sans text-sm font-medium text-foreground"
+                  >
+                    Numero di adulti, incluso te
+                  </label>
+                  <select
+                    id="adults"
+                    value={form.adults}
+                    disabled={!isAttending()}
+                    onChange={(e) =>
+                      setForm("adults", Number(e.currentTarget.value))
+                    }
+                    class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <option value={1}>1</option>
+                    <option value={2}>2</option>
+                    <option value={3}>3</option>
+                    <option value={4}>4</option>
+                    <option value={5}>5</option>
+                    <option value={6}>6</option>
+                    <option value={7}>7</option>
+                    <option value={8}>8</option>
+                    <option value={9}>9</option>
+                    <option value={10}>10</option>
+                  </select>
+                </div>
+
+                <div class="space-y-2">
+                  <label
+                    for="children"
+                    class="block font-sans text-sm font-medium text-foreground"
+                  >
+                    Numero di bambini
+                  </label>
+                  <select
+                    id="children"
+                    value={form.children}
+                    disabled={!isAttending()}
+                    onChange={(e) =>
+                      setForm("children", Number(e.currentTarget.value))
+                    }
+                    class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <option value={0}>0</option>
+                    <option value={1}>1</option>
+                    <option value={2}>2</option>
+                    <option value={3}>3</option>
+                  </select>
+                </div>
               </div>
 
               <div class="mt-8 space-y-2">
                 <label
-                  for="notes"
+                  for="childrenNotes"
                   class="block font-sans text-sm font-medium text-foreground"
                 >
-                  Intolleranze, allergie o altre esigenze
+                  Età dei bambini ed esigenze
+                </label>
+                <input
+                  id="childrenNotes"
+                  type="text"
+                  value={form.childrenNotes}
+                  onInput={(e) =>
+                    setForm("childrenNotes", e.currentTarget.value)
+                  }
+                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  placeholder="Es. 1 neonato con passeggino, 1 bimbo di 5 anni con seggiolone"
+                />
+              </div>
+
+              <div class="mt-8 space-y-2">
+                <label
+                  for="dietaryNotes"
+                  class="block font-sans text-sm font-medium text-foreground"
+                >
+                  Allergie, intolleranze o preferenze alimentari
                 </label>
                 <textarea
-                  id="notes"
-                  rows={4}
-                  value={form.notes}
-                  onInput={(e) => setForm("notes", e.currentTarget.value)}
+                  id="dietaryNotes"
+                  rows={3}
+                  value={form.dietaryNotes}
+                  onInput={(e) =>
+                    setForm("dietaryNotes", e.currentTarget.value)
+                  }
                   class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
-                  placeholder="Facoltativo, es: Hannibal - intollerante alla carne di maiale"
+                  placeholder="Facoltativo, es: intolleranza al lattosio, vegetariano..."
+                />
+              </div>
+
+              <div class="mt-8 space-y-2">
+                <label
+                  for="song"
+                  class="block font-sans text-sm font-medium text-foreground"
+                >
+                  Una canzone che ti farà scatenare in pista
+                </label>
+                <input
+                  id="song"
+                  type="text"
+                  value={form.song}
+                  onInput={(e) => setForm("song", e.currentTarget.value)}
+                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  placeholder="Facoltativo, titolo e artista"
                 />
               </div>
 

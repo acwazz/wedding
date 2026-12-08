@@ -50,23 +50,26 @@ def env_get(env, key, default=None):
 
 def validate(data):
     errors = []
-    first = str(data.get("firstName", "")).strip()
-    last = str(data.get("lastName", "")).strip()
+    full_name = str(data.get("fullName", "")).strip()
     attending = data.get("attending")
-    guests = data.get("guests", 0)
+    adults = data.get("adults", 0)
+    children = data.get("children", 0)
 
-    if not first or len(first) > 100:
-        errors.append("Nome mancante o troppo lungo.")
-    if not last or len(last) > 100:
-        errors.append("Cognome mancante o troppo lungo.")
+    if not full_name or len(full_name) > 200:
+        errors.append("Nome e cognome mancanti o troppo lunghi.")
     if attending not in ("yes", "no"):
         errors.append("Presenza non valida.")
     if attending == "yes" and (
-        not isinstance(guests, int) or guests < 1 or guests > 20
+        not isinstance(adults, int) or adults < 1 or adults > 10
     ):
-        errors.append("Numero ospiti non valido (1-20).")
-    if len(str(data.get("notes", "") or "")) > 1000:
-        errors.append("Note troppo lunghe.")
+        errors.append("Numero adulti non valido (1-10).")
+    if attending == "yes" and (
+        not isinstance(children, int) or children < 0 or children > 3
+    ):
+        errors.append("Numero bambini non valido (0-3).")
+    for field in ("childrenNotes", "dietaryNotes", "song"):
+        if len(str(data.get(field, "") or "")) > 1000:
+            errors.append("Testo troppo lungo.")
     return errors
 
 
@@ -75,11 +78,13 @@ def build_row(data):
     timestamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
     return [
         timestamp,
-        str(data.get("firstName", "")).strip(),
-        str(data.get("lastName", "")).strip(),
+        str(data.get("fullName", "")).strip(),
         "Sì" if attending == "yes" else "No",
-        data.get("guests", 0) if attending == "yes" else 0,
-        str(data.get("notes", "") or "").strip(),
+        data.get("adults", 0) if attending == "yes" else 0,
+        data.get("children", 0) if attending == "yes" else 0,
+        str(data.get("childrenNotes", "") or "").strip(),
+        str(data.get("dietaryNotes", "") or "").strip(),
+        str(data.get("song", "") or "").strip(),
     ]
 
 

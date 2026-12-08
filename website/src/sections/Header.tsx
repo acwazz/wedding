@@ -7,6 +7,7 @@ import monogramUrl from "@/assets/monogram-transparent.png";
 const navLinks = [
   { href: "#programma", label: "Programma" },
   { href: "#info-utili", label: "Info utili" },
+  { href: "#faq", label: "FAQ" },
   { href: "#rsvp", label: "RSVP" },
 ];
 

@@ -17,7 +17,7 @@ test("homepage shows couple, date and venue", async ({ page }) => {
   );
   await expect(page.getByText("Sabato 10 aprile 2027")).toBeVisible();
   await expect(page.getByText("Villa Grant, Roma")).toBeVisible();
-  await expect(page.getByText("entro il 15 febbraio 2027")).toBeVisible();
+  await expect(page.getByText("entro il 15 Febbraio 2027")).toBeVisible();
 });
 
 test("anchor navigation scrolls to sections", async ({ page }) => {
@@ -32,10 +32,11 @@ test("anchor navigation scrolls to sections", async ({ page }) => {
   await expect(page).toHaveURL(/#rsvp$/);
 });
 
-test("program lists all five events", async ({ page }) => {
+test("program lists all six events", async ({ page }) => {
   await open(page);
-  await expect(page.locator("#programma ul li")).toHaveCount(5);
+  await expect(page.locator("#programma ul li")).toHaveCount(6);
   for (const title of [
+    "Accoglienza ospiti",
     "Cerimonia",
     "Aperitivo",
     "Ricevimento",
@@ -108,22 +109,10 @@ test("RSVP validates required fields", async ({ page }) => {
     "Per favore, inserisci nome e cognome.",
   );
 
-  await page.locator("#firstName").fill("Mario");
-  await page.getByRole("button", { name: "Invia conferma" }).click();
-  await expect(page.getByRole("alert")).toContainText(
-    "Per favore, inserisci nome e cognome.",
-  );
-
-  await page.locator("#lastName").fill("Rossi");
+  await page.locator("#fullName").fill("Mario Rossi");
   await page.getByRole("button", { name: "Invia conferma" }).click();
   await expect(page.getByRole("alert")).toContainText(
     "Per favore, conferma se parteciperai o meno.",
-  );
-
-  await page.locator('input[name="attending"][value="yes"]').check();
-  await page.getByRole("button", { name: "Invia conferma" }).click();
-  await expect(page.getByRole("alert")).toContainText(
-    "Il numero totale deve essere tra 1 e 15.",
   );
 });
 
@@ -136,55 +125,16 @@ test("RSVP success flow with guests and reset", async ({ page }) => {
     }),
   );
   await open(page);
-  await page.locator("#firstName").fill("Mario");
-  await page.locator("#lastName").fill("Rossi");
+  await page.locator("#fullName").fill("Mario Rossi");
   await page.locator('input[name="attending"][value="yes"]').check();
-  const guests = page.locator("#guests");
-  await expect(guests).toHaveText("0");
-  await page.getByRole("button", { name: "Aumenta" }).click();
-  await page.getByRole("button", { name: "Aumenta" }).click();
-  await expect(guests).toHaveText("2");
+  await page.locator("#adults").selectOption("2");
+  await page.locator("#children").selectOption("1");
   await page.getByRole("button", { name: "Invia conferma" }).click();
   await expect(
     page.getByRole("heading", { name: "Grazie per la tua risposta!" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Compila un altro invito" }).click();
-  await expect(page.locator("#firstName")).toHaveValue("");
-});
-
-test("RSVP guest counter steps between 0 and 15", async ({ page }) => {
-  await page.route("**/rsvp", (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: '{"ok":true}',
-    }),
-  );
-  await open(page);
-  await page.locator("#firstName").fill("Mario");
-  await page.locator("#lastName").fill("Rossi");
-  await page.locator('input[name="attending"][value="yes"]').check();
-  const guests = page.locator("#guests");
-  const minus = page.getByRole("button", { name: "Diminuisci" });
-  const plus = page.getByRole("button", { name: "Aumenta" });
-
-  await expect(guests).toHaveText("0");
-  await expect(minus).toBeDisabled();
-
-  await plus.click();
-  await expect(guests).toHaveText("1");
-  await minus.click();
-  await expect(guests).toHaveText("0");
-  await expect(minus).toBeDisabled();
-
-  for (let i = 0; i < 15; i++) await plus.click();
-  await expect(guests).toHaveText("15");
-  await expect(plus).toBeDisabled();
-
-  await page.getByRole("button", { name: "Invia conferma" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Grazie per la tua risposta!" }),
-  ).toBeVisible();
+  await expect(page.locator("#fullName")).toHaveValue("");
 });
 
 test("RSVP backend failure shows error", async ({ page }) => {
@@ -196,8 +146,7 @@ test("RSVP backend failure shows error", async ({ page }) => {
     }),
   );
   await open(page);
-  await page.locator("#firstName").fill("Mario");
-  await page.locator("#lastName").fill("Rossi");
+  await page.locator("#fullName").fill("Mario Rossi");
   await page.locator('input[name="attending"][value="no"]').check();
   await page.getByRole("button", { name: "Invia conferma" }).click();
   await expect(page.getByRole("alert")).toContainText(
@@ -215,7 +164,7 @@ test("/invito redirects to the main site", async ({ page }) => {
 
 test("info utili cards each have an icon", async ({ page }) => {
   await open(page);
-  await expect(page.locator("#info-utili .card-icon svg")).toHaveCount(4);
+  await expect(page.locator("#info-utili .card-icon svg")).toHaveCount(7);
 });
 
 test("info utili icons sit left of the card titles", async ({ page }) => {
@@ -223,7 +172,7 @@ test("info utili icons sit left of the card titles", async ({ page }) => {
   const iconsLeftOfTitles = await page.evaluate(() => {
     const icons = document.querySelectorAll("#info-utili .card-icon");
     return Array.from(icons).every((icon) => {
-      const title = icon.parentElement?.querySelector("h3");
+      const title = icon.parentElement?.querySelector("h3, h4");
       if (!title) return false;
       const i = icon.getBoundingClientRect();
       const t = title.getBoundingClientRect();
@@ -233,18 +182,15 @@ test("info utili icons sit left of the card titles", async ({ page }) => {
   expect(iconsLeftOfTitles).toBe(true);
 });
 
-test("declining disables guest counter", async ({ page }) => {
+test("declining disables adults and children selects", async ({ page }) => {
   await open(page);
-  const guests = page.locator("#guests");
-  const minus = page.getByRole("button", { name: "Diminuisci" });
-  const plus = page.getByRole("button", { name: "Aumenta" });
-  await expect(guests).toHaveText("0");
-  await expect(minus).toBeDisabled();
-  await expect(plus).toBeDisabled();
+  const adults = page.locator("#adults");
+  const children = page.locator("#children");
+  await expect(adults).toBeDisabled();
+  await expect(children).toBeDisabled();
   await page.locator('input[name="attending"][value="no"]').check();
-  await expect(minus).toBeDisabled();
-  await expect(plus).toBeDisabled();
-  await expect(guests).toHaveText("0");
+  await expect(adults).toBeDisabled();
+  await expect(children).toBeDisabled();
 });
 
 test("hero date and venue stay on a single line across resolutions", async ({

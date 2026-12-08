@@ -88,20 +88,31 @@ def reset_token_cache():
 
 
 def test_validate_ok():
-    assert main.validate({"firstName": "A", "lastName": "B", "attending": "yes", "guests": 2}) == []
-    assert main.validate({"firstName": "A", "lastName": "B", "attending": "no", "guests": 0}) == []
+    assert main.validate({"fullName": "Mario Rossi", "attending": "yes", "adults": 2, "children": 1}) == []
+    assert main.validate({"fullName": "Mario Rossi", "attending": "no", "adults": 0, "children": 0}) == []
 
 
 def test_validate_errors():
-    assert main.validate({"firstName": "", "lastName": "B", "attending": "yes", "guests": 2})
-    assert main.validate({"firstName": "A", "lastName": "B", "attending": "maybe", "guests": 2})
-    assert main.validate({"firstName": "A", "lastName": "B", "attending": "yes", "guests": 0})
+    assert main.validate({"fullName": "", "attending": "yes", "adults": 2, "children": 0})
+    assert main.validate({"fullName": "Mario Rossi", "attending": "maybe", "adults": 2, "children": 0})
+    assert main.validate({"fullName": "Mario Rossi", "attending": "yes", "adults": 0, "children": 0})
+    assert main.validate({"fullName": "Mario Rossi", "attending": "yes", "adults": 11, "children": 0})
+    assert main.validate({"fullName": "Mario Rossi", "attending": "yes", "adults": 1, "children": 4})
 
 
 def test_build_row():
-    row = main.build_row({"firstName": " A ", "lastName": "B", "attending": "yes", "guests": 2, "notes": " veg "})
-    assert row[1] == "A" and row[2] == "B" and row[3] == "Sì" and row[4] == 2 and row[5] == "veg"
-    assert main.build_row({"firstName": "A", "lastName": "B", "attending": "no"})[3] == "No"
+    row = main.build_row({
+        "fullName": " Mario Rossi ",
+        "attending": "yes",
+        "adults": 2,
+        "children": 1,
+        "childrenNotes": " 5 anni ",
+        "dietaryNotes": " veg ",
+        "song": " Volare ",
+    })
+    assert row[1] == "Mario Rossi" and row[2] == "Sì" and row[3] == 2 and row[4] == 1
+    assert row[5] == "5 anni" and row[6] == "veg" and row[7] == "Volare"
+    assert main.build_row({"fullName": "Mario Rossi", "attending": "no"})[2] == "No"
 
 
 def test_env_get():
@@ -137,10 +148,10 @@ async def test_non_dict_json_400():
 async def test_validation_error_400():
     status, headers, body = await asgi_call(
         "POST", "/rsvp",
-        body={"firstName": "", "lastName": "", "attending": ""},
+        body={"fullName": "", "attending": ""},
     )
     assert status == 400
-    assert "Nome mancante" in body.decode()
+    assert "Nome e cognome mancanti" in body.decode()
     assert headers["access-control-allow-origin"] == "*"
 
 
@@ -149,7 +160,15 @@ async def test_happy_path(monkeypatch):
     monkeypatch.setattr(main, "fetch", make_fetch(calls), raising=False)
     status, _, body = await asgi_call(
         "POST", "/rsvp",
-        body={"firstName": "Mario", "lastName": "Rossi", "attending": "yes", "guests": 2, "notes": ""},
+        body={
+            "fullName": "Mario Rossi",
+            "attending": "yes",
+            "adults": 2,
+            "children": 0,
+            "childrenNotes": "",
+            "dietaryNotes": "",
+            "song": "",
+        },
     )
     assert status == 200 and json.loads(body) == {"ok": True}, body
     token_call, sheet_call = calls
@@ -157,7 +176,7 @@ async def test_happy_path(monkeypatch):
     assert "SHEET123" in sheet_call["url"] and "append" in sheet_call["url"]
     assert sheet_call["headers"]["Authorization"] == "Bearer tok"
     values = json.loads(sheet_call["body"])["values"]
-    assert len(values[0]) == 6 and values[0][3] == "Sì"
+    assert len(values[0]) == 8 and values[0][2] == "Sì"
 
 
 async def test_token_cache_reused(monkeypatch):
@@ -165,12 +184,12 @@ async def test_token_cache_reused(monkeypatch):
     monkeypatch.setattr(main, "fetch", make_fetch(calls), raising=False)
     status, _, _ = await asgi_call(
         "POST", "/rsvp",
-        body={"firstName": "Mario", "lastName": "Rossi", "attending": "yes", "guests": 2},
+        body={"fullName": "Mario Rossi", "attending": "yes", "adults": 2, "children": 0},
     )
     assert status == 200
     status, _, _ = await asgi_call(
         "POST", "/rsvp",
-        body={"firstName": "Anna", "lastName": "Bianchi", "attending": "no", "guests": 0},
+        body={"fullName": "Anna Bianchi", "attending": "no", "adults": 0, "children": 0},
     )
     assert status == 200
     assert len([c for c in calls if "token" in c["url"]]) == 1
@@ -180,7 +199,7 @@ async def test_sheet_failure_502(monkeypatch):
     monkeypatch.setattr(main, "fetch", make_fetch([], sheet_status=500), raising=False)
     status, _, body = await asgi_call(
         "POST", "/rsvp",
-        body={"firstName": "A", "lastName": "B", "attending": "no"},
+        body={"fullName": "A B", "attending": "no"},
     )
     assert status == 502 and "invio non riuscito" in body.decode()
 
@@ -189,6 +208,6 @@ async def test_token_failure_502(monkeypatch):
     monkeypatch.setattr(main, "fetch", make_fetch([], token_status=400), raising=False)
     status, _, _ = await asgi_call(
         "POST", "/rsvp",
-        body={"firstName": "A", "lastName": "B", "attending": "no"},
+        body={"fullName": "A B", "attending": "no"},
     )
     assert status == 502

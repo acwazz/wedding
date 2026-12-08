@@ -1,5 +1,6 @@
 import { For, createSignal, onCleanup, onMount } from "solid-js";
 import { Dynamic } from "solid-js/web";
+import Clock from "lucide-solid/icons/clock";
 import Church from "lucide-solid/icons/church";
 import Wine from "lucide-solid/icons/wine";
 import UtensilsCrossed from "lucide-solid/icons/utensils-crossed";
@@ -7,6 +8,13 @@ import CakeSlice from "lucide-solid/icons/cake-slice";
 import Music from "lucide-solid/icons/music";
 
 const schedule = [
+  {
+    time: "11:30",
+    title: "Accoglienza ospiti",
+    description:
+      "Arrivo consigliato per parcheggiare con calma, bere qualcosa di fresco e prendere posto.",
+    icon: Clock,
+  },
   {
     time: "12:00",
     title: "Cerimonia",
