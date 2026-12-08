@@ -56,7 +56,7 @@ function InfoUtili() {
                   Lo stile
                 </h4>
               </div>
-              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+              <p class="mt-3 font-sans text-base font-light leading-relaxed text-muted-foreground">
                 Elegante / Cocktail. Abito per lui (cravatta benvenuta, ma non
                 obbligatoria!), abito lungo, midi o tailleur per lei.
               </p>
@@ -68,7 +68,7 @@ function InfoUtili() {
                   Colori off-limits
                 </h4>
               </div>
-              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+              <p class="mt-3 font-sans text-base font-light leading-relaxed text-muted-foreground">
                 Lasciamo il bianco (e tutte le sue sfumature: avorio, panna,
                 champagne, giallino, lillino, rosino) esclusivamente alla sposa.
               </p>
@@ -80,7 +80,7 @@ function InfoUtili() {
                   Questione scarpe
                 </h4>
               </div>
-              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+              <p class="mt-3 font-sans text-base font-light leading-relaxed text-muted-foreground">
                 Parte della festa si svolgerà nel giardino e sul prato della
                 villa. Tacchi larghi, zeppe o salvatacchi sono altamente
                 consigliati rispetto ai tacchi a spillo!
@@ -93,7 +93,7 @@ function InfoUtili() {
                   Cambio d&apos;aria
                 </h4>
               </div>
-              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+              <p class="mt-3 font-sans text-base font-light leading-relaxed text-muted-foreground">
                 Iniziamo a mezzogiorno sotto il sole, ma finiremo di sera:
                 ricordate di portare un coprispalle, una giacca leggera o una
                 stola per quando calerà la temperatura.
@@ -106,7 +106,7 @@ function InfoUtili() {
                   La regola d&apos;oro
                 </h4>
               </div>
-              <p class="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+              <p class="mt-3 font-sans text-base font-light leading-relaxed text-muted-foreground">
                 Niente proposte di matrimonio a sorpresa durante la nostra
                 festa!
               </p>
@@ -126,7 +126,7 @@ function InfoUtili() {
             Se però volete contribuire ai nostri progetti futuri (e al nostro
             viaggio di nozze), potete farlo qui:
           </p>
-          <div class="mt-4 space-y-2 rounded-xl border border-border/60 bg-secondary/15 px-4 py-4 font-sans text-sm">
+          <div class="mt-4 space-y-2 rounded-xl border border-border/60 bg-secondary/15 px-4 py-4 font-sans text-base">
             <p class="text-foreground/90">
               <span class="font-medium text-foreground">Intestatari:</span>{" "}
               Emanuele Addis e Licia Perillo
@@ -134,7 +134,7 @@ function InfoUtili() {
             <div class="flex items-center justify-between gap-4">
               <p class="text-foreground/90">
                 <span class="font-medium text-foreground">IBAN:</span>{" "}
-                <code class="break-all font-mono text-sm text-foreground/80">
+                <code class="break-all font-mono text-base text-foreground/80">
                   {IBAN}
                 </code>
               </p>
@@ -151,7 +151,7 @@ function InfoUtili() {
                     setIbanCopied(false);
                   }
                 }}
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
               >
                 <Show when={ibanCopied()} fallback={<Copy size={16} />}>
                   <Check size={16} />
@@ -190,7 +190,7 @@ function InfoUtili() {
             href={`https://www.google.com/maps/search/?api=1&query=${VILLA_GRANT_LAT},${VILLA_GRANT_LON}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-4 inline-flex items-center gap-2 font-sans text-sm font-medium text-primary underline-offset-4 hover:underline"
+            class="mt-4 inline-flex min-h-11 items-center gap-2 font-sans text-base font-medium text-primary underline underline-offset-4"
           >
             Apri la mappa con le coordinate (Google Maps)
           </a>

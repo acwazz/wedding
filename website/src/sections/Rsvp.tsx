@@ -163,7 +163,7 @@ function Rsvp() {
               <div class="space-y-2">
                 <label
                   for="fullName"
-                  class="block font-sans text-sm font-medium text-foreground"
+                  class="block font-sans text-base font-medium text-foreground"
                 >
                   Nome e Cognome
                 </label>
@@ -182,7 +182,7 @@ function Rsvp() {
               </div>
 
               <fieldset class="mt-8 space-y-3">
-                <legend class="block font-sans text-sm font-medium text-foreground">
+                <legend class="block font-sans text-base font-medium text-foreground">
                   Parteciperai?
                 </legend>
                 <div class="flex flex-wrap gap-4">
@@ -196,9 +196,9 @@ function Rsvp() {
                       onChange={(e) =>
                         setForm("attending", e.currentTarget.value as Attending)
                       }
-                      class="h-4 w-4 accent-primary"
+                      class="h-5 w-5 accent-primary"
                     />
-                    <span class="font-sans text-sm text-foreground">
+                    <span class="font-sans text-base text-foreground">
                       Sì, non vedo l&apos;ora!
                     </span>
                   </label>
@@ -212,9 +212,9 @@ function Rsvp() {
                       onChange={(e) =>
                         setForm("attending", e.currentTarget.value as Attending)
                       }
-                      class="h-4 w-4 accent-primary"
+                      class="h-5 w-5 accent-primary"
                     />
-                    <span class="font-sans text-sm text-foreground">
+                    <span class="font-sans text-base text-foreground">
                       Purtroppo non potrò esserci
                     </span>
                   </label>
@@ -225,7 +225,7 @@ function Rsvp() {
                 <div class="space-y-2">
                   <label
                     for="adults"
-                    class="block font-sans text-sm font-medium text-foreground"
+                    class="block font-sans text-base font-medium text-foreground"
                   >
                     Numero di adulti, incluso te
                   </label>
@@ -254,7 +254,7 @@ function Rsvp() {
                 <div class="space-y-2">
                   <label
                     for="children"
-                    class="block font-sans text-sm font-medium text-foreground"
+                    class="block font-sans text-base font-medium text-foreground"
                   >
                     Numero di bambini
                   </label>
@@ -278,7 +278,7 @@ function Rsvp() {
               <div class="mt-8 space-y-2">
                 <label
                   for="childrenNotes"
-                  class="block font-sans text-sm font-medium text-foreground"
+                  class="block font-sans text-base font-medium text-foreground"
                 >
                   Età dei bambini ed esigenze
                 </label>
@@ -300,7 +300,7 @@ function Rsvp() {
               <div class="mt-8 space-y-2">
                 <label
                   for="dietaryNotes"
-                  class="block font-sans text-sm font-medium text-foreground"
+                  class="block font-sans text-base font-medium text-foreground"
                 >
                   Allergie, intolleranze o preferenze alimentari
                 </label>
@@ -322,7 +322,7 @@ function Rsvp() {
               <div class="mt-8 space-y-2">
                 <label
                   for="song"
-                  class="block font-sans text-sm font-medium text-foreground"
+                  class="block font-sans text-base font-medium text-foreground"
                 >
                   Una canzone che ti farà scatenare in pista
                 </label>
