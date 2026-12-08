@@ -24,7 +24,7 @@ export default defineConfig({
     {
       name: "enabled",
       use: { baseURL: "http://localhost:5173" },
-      testMatch: /home\.spec\.ts$/,
+      testMatch: /(home|intro)\.spec\.ts$/,
     },
     {
       name: "disabled",

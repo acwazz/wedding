@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // wait for app mount: fills/clicks before Solid attaches listeners are lost
 async function open(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("introSeen", "1"));
   await page.goto("/");
   await page.waitForFunction(() => {
     const w = window as unknown as Record<string, unknown>;

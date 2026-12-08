@@ -1,5 +1,6 @@
 import { onMount } from "solid-js";
 
+import EnvelopeIntro from "@/sections/EnvelopeIntro";
 import Faq from "@/sections/Faq";
 import Footer from "@/sections/Footer";
 import Header from "@/sections/Header";
@@ -14,6 +15,7 @@ function App() {
   });
   return (
     <>
+      <EnvelopeIntro />
       <Header />
       <main>
         <Hero />

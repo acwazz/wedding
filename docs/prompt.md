@@ -1,4 +1,4 @@
-Insert the following animation for the website:
+Insert the following animation for the website take the snippet as an example:
 ```html
 <!DOCTYPE html>
 <html lang="it">
