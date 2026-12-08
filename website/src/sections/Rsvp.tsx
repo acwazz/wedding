@@ -94,10 +94,7 @@ function Rsvp() {
     >
       <div class="mx-auto max-w-2xl px-6">
         <div class="mb-12 text-center">
-          <p class="font-sans text-sm font-medium uppercase tracking-[0.2em] text-accent">
-            Conferma presenza
-          </p>
-          <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">RSVP</h2>
+          <h2 class="font-serif text-4xl font-medium md:text-5xl">RSVP</h2>
           <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
           <p class="mx-auto mt-4 max-w-lg font-sans font-light leading-relaxed text-muted-foreground">
             {RSVP_ENABLED
@@ -123,7 +120,10 @@ function Rsvp() {
             </p>
           </div>
         ) : status() === "success" ? (
-          <div class="rounded-2xl border border-border/80 bg-card p-8 text-center shadow-sm sm:p-10">
+          <div
+            role="status"
+            class="rounded-2xl border border-border/80 bg-card p-8 text-center shadow-sm sm:p-10"
+          >
             <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border/80 text-primary">
               <Heart class="h-7 w-7 text-primary" />
             </div>
@@ -137,7 +137,7 @@ function Rsvp() {
             <button
               type="button"
               onclick={handleReset}
-              class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90"
+              class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 font-sans text-base font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Compila un altro invito
             </button>
@@ -152,14 +152,14 @@ function Rsvp() {
               <div
                 id="rsvp-error"
                 tabindex="-1"
-                class="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-4 font-sans text-sm text-destructive"
+                class="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-4 font-sans text-base text-destructive"
                 role="alert"
               >
                 {errorMsg()}
               </div>
             )}
 
-            <fieldset disabled={!RSVP_ENABLED}>
+            <div>
               <div class="space-y-2">
                 <label
                   for="fullName"
@@ -344,13 +344,13 @@ function Rsvp() {
               <button
                 type="submit"
                 disabled={status() === "submitting"}
-                class="mt-10 w-full rounded-full bg-primary px-8 py-4 font-sans text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                class="mt-10 w-full rounded-full bg-primary px-8 py-4 font-sans text-base font-semibold uppercase tracking-wider text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status() === "submitting"
                   ? "Invio in corso…"
                   : "Invia conferma"}
               </button>
-            </fieldset>
+            </div>
           </form>
         )}
       </div>

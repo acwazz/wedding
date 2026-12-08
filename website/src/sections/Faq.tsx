@@ -44,10 +44,7 @@ function Faq() {
     >
       <div class="mx-auto max-w-3xl px-6">
         <div class="mb-16 text-center">
-          <p class="font-sans text-sm font-medium uppercase tracking-[0.2em] text-accent">
-            Domande frequenti
-          </p>
-          <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">FAQ</h2>
+          <h2 class="font-serif text-4xl font-medium md:text-5xl">FAQ</h2>
           <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
         </div>
 
@@ -61,7 +58,7 @@ function Faq() {
                     type="button"
                     aria-expanded={isOpen()}
                     onclick={() => setOpenIndex(isOpen() ? null : index())}
-                    class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                    class="flex w-full items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span class="font-serif text-xl font-medium text-foreground">
                       {item.question}

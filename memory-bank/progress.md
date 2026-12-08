@@ -41,6 +41,7 @@
 - [x] Force light theme (2026-12-08, website): `color-scheme` meta (`only light`) in `index.html` + `color-scheme: light` on `:root` in `styles.css` to block browser/device force-dark; e2e **17/17** green, typecheck+lint clean (visual check on a real device pending)
 - [x] RSVP closed-state card (2026-12-08, website, TDD): when `RSVP_ENABLED=false` the form is replaced by a `role="status"` card (Clock icon, "Le conferme non sono ancora aperte") instead of a disabled `<fieldset>`; `disabled.spec.ts` updated (notice visible, no form/inputs in DOM); e2e **17/17** green, typecheck+lint clean
 - [x] Design fixes from impeccable audit (2026-12-08, website, TDD): F3 (P1) hero CTA now gated behind `RSVP_ENABLED` (hidden when closed), subtitle changes to "Le conferme apriranno a breve..." when closed, removed duplicate banner inside form; F5 (P2) lighter hero scrim (`bg-black/30`) + text shadow, date/venue `text-base sm:text-xl` on separate lines below sm (was 12px `clamp` nowrap); F6 (P2) error alert gets `id` + focus, network failure adds fallback contact, `aria-invalid` on `fullName` + `attending` radios; F7 (P3) mobile nav panel opaque + left-aligned links; F8 (P3) `autocomplete="name"`, `type="button"` on reset, max lengths on free-text fields (100/300/500/150), placeholders `/60` → `/80`; F9 (P3) bounce easing `0.2,0.8` replaces `0.2,1.6`; F4 (P2) RSVP gate restored to `!== "false"` + exported for `Hero.tsx` import; e2e **17/17** green (updated for new error text, hero wrapping, disabled subtitle, hidden CTA), typecheck+lint clean
+- [x] Polish pass (2026-12-08, website, unreleased): section eyebrows removed (Faq, InfoUtili, Program, Rsvp), FAQ button focus ring, 14→16px on RSVP error/buttons and Footer tagline, success card `role="status"`, redundant form `<fieldset>` dropped; e2e **17/17** green, typecheck+lint clean
 
 ## Working
 - [x] ~~Release pipelines smoke test~~ done — pipelines verified green repeatedly (see tags infra/backend/website-0.2.0)
@@ -50,6 +51,7 @@
 - [x] ~~Google OAuth + secrets + backend deploy~~ done (live 200)
 - [x] ~~Live Google Sheets round-trip~~ done 2026-09-16
 - [x] ~~Parking DNS junk cleanup + dead ALLOWED_ORIGIN~~ done 2026-09-16
+- [ ] Delete unused `website/src/components/Counter.tsx` (awaiting user confirmation)
 - [ ] pyodide launcher patch may need re-apply if uv reinstalls pyodide dist (cmd in backend/README.md; only for local Node 24+ dev — CI Node 20/22 unaffected)
 
 ## Decision log

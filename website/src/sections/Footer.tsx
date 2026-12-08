@@ -17,7 +17,7 @@ function Footer() {
           />{" "}
           Emanuele
         </p>
-        <p class="mt-2 font-sans text-sm text-muted-foreground">
+        <p class="mt-2 font-sans text-base text-muted-foreground">
           Con amore, non vediamo l&apos;ora di celebrare insieme a voi.
         </p>
       </div>

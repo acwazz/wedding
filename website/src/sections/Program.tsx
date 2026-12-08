@@ -76,12 +76,7 @@ function Program() {
     <section id="programma" class="scroll-mt-24 bg-background py-24 md:py-32">
       <div class="relative mx-auto max-w-4xl px-6">
         <div class="mb-16 text-center">
-          <p class="font-sans text-sm font-medium uppercase tracking-[0.2em] text-accent">
-            La giornata
-          </p>
-          <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">
-            Programma
-          </h2>
+          <h2 class="font-serif text-4xl font-medium md:text-5xl">Programma</h2>
           <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
         </div>
 
