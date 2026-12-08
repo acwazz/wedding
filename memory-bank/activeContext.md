@@ -3,11 +3,23 @@
 > Last updated: 2026-12-08
 
 ## Current state
+- **Dead code removal (2026-12-08)**: `styles.css` lost the `.dark` block, `@custom-variant dark` and all unused tokens (`popover`, `chart-*`, `sidebar-*`, `ring-offset`, unused `*-foreground`); deleted unreferenced `src/assets/monogram.png`, `monogram-transparent-192.png`, `monogram-white-192.png`. Kept `hero.png` (lossless master) and `monogram-old.png` (user backup). Header/Footer use `monogram-transparent.png`. Suite **17/17** green, typecheck+lint+build clean.
+- **Force light theme (2026-12-08)**: nothing in the app applies `.dark`; device dark mode came from browser force-dark (Android Auto Dark, Samsung Internet). `index.html` now has `<meta name="color-scheme" content="only light">` + `supported-color-schemes`, and `styles.css` `:root` has `color-scheme: light`. Suite **17/17** green, typecheck+lint clean.
+- **RSVP closed state (2026-12-08)**: with `RSVP_ENABLED=false` `Rsvp.tsx` no longer renders the disabled form; it shows a `role="status"` card (Clock icon, "Le conferme non sono ancora aperte") instead. `e2e/disabled.spec.ts` now asserts the notice is shown and `#rsvp form` / `#fullName` are absent. Suite **17/17** green, typecheck+lint clean.
+- **Design fixes from impeccable audit (2026-12-08)**:
+  - **F3 (P1) – Hero CTA**: `Hero.tsx` now gates "Conferma presenza" CTA behind `RSVP_ENABLED` (hidden when RSVP closed); `Rsvp.tsx` heading subtitle changes to "Le conferme apriranno a breve..." when closed, removed the duplicate banner inside the form card.
+  - **F5 (P2) – Hero legibility**: lighter scrim (`bg-black/30` replaces three-stop gradient), lighter text shadow (`0_1px_6px` replaces `0_2px_8px` + drop-shadow), date/venue now `text-base sm:text-xl` on separate lines below `sm:` breakpoint (was `clamp(0.75rem,3.4vw,1.25rem)` nowrap, which hit 12px at 320px).
+  - **F6 (P2) – Form errors**: error alert gets `id="rsvp-error"` + `tabindex="-1"`, new `fail()` helper focuses it; network failure text adds "o contatta direttamente gli sposi"; `fullName` and both `attending` radios get `aria-invalid` when status is error and the field is empty/unset.
+  - **F7 (P3) – Mobile nav**: panel `bg-background/80` → `bg-background` (opaque), links `text-right` → `text-left`.
+  - **F8 (P3) – Form details**: `fullName` gets `autocomplete="name"` + `maxLength={100}`, reset button gets `type="button"`, free-text fields get max lengths (`childrenNotes` 300, `dietaryNotes` 500, `song` 150), placeholders `/60` → `/80` opacity.
+  - **F9 (P3) – Bounce easing**: `Program.tsx` tape animation easing `cubic-bezier(0.2,1.6,0.4,1)` → `(0.2,0.8,0.4,1)` (removes the overshoot).
+  - **F4 (P2) – RSVP gate fix**: restored `RSVP_ENABLED = !== "false"` (was `=== "true"`), which unblocked dev/e2e; exported the const so `Hero.tsx` can import it.
+  - e2e updated for the new behaviors (error text, hero date wrapping below sm, disabled subtitle moved to heading, hidden CTA in disabled spec). Suite **17/17** green, typecheck+lint clean.
 - **Content & RSVP refresh (2026-12-08)**:
   - `Program.tsx`: added initial `11:30` "Accoglienza ospiti" entry before `12:00` Cerimonia.
   - `InfoUtili.tsx`: updated Dress Code to "Dress Code: Eleganza rilassata" with 5 cards (Lo stile, Colori off-limits, Questione scarpe, Cambio d'aria, La regola d'oro) and updated Lista Nozze / IBAN with intro text, Intestatari, IBAN + copy button, and Causale.
   - `Faq.tsx` + `Header.tsx` + `App.tsx`: added new FAQ accordion section (`#faq`) with 6 Q&As and header nav link.
-  - `Rsvp.tsx` + `backend/src/main.py`: updated RSVP subtitle and fields (`fullName`, `attending`, `adults` 1–4, `children` 0–3, `childrenNotes`, `dietaryNotes`, `song`), plus updated `backend/tests/test_main.py`, `website/e2e/home.spec.ts`, and `website/e2e/disabled.spec.ts`.
+  - `Rsvp.tsx` + `backend/src/main.py`: updated RSVP subtitle and fields (`fullName`, `attending`, `adults` 1–10, `children` 0–3 (RSVP gate restored to `!== "false"`, e2e 17/17 green), `childrenNotes`, `dietaryNotes`, `song`), plus updated `backend/tests/test_main.py`, `website/e2e/home.spec.ts`, and `website/e2e/disabled.spec.ts`.
   - Note: `bun`, `uv`, `node` were not available on PATH in this environment, so tests/build were not executed here.
 - **`website-0.5.0` RELEASED (2026-11-29, run 46292112792 green)**: sessions 10+11
   shipped together in commit f9388c8; live-verified (apex 200, `/invito` 307, new

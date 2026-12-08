@@ -51,7 +51,7 @@
 - Tailwind v4 (CSS-first config in `src/styles.css`); tokens: primary/background/accent/etc mapped to palette
 - Fonts: `font-serif` for headings, `font-sans` body
 - Italian copy, apostrophes escaped as `&apos;` in JSX
-- Hero image imported as `src/assets/hero.png?url`
+- Hero image: responsive `<picture>` (AVIF/WebP/JPEG, 800w + 1537w) imported via `?url` from `src/assets/hero-*.{avif,webp}` and `hero.jpg`; `hero.png` is an unbundled lossless master
 - Comments only for complex lines; FIXME for unfixed security issues (per AGENTS.md)
 
 ## Notable choices

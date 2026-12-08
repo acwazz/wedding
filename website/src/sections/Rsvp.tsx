@@ -1,11 +1,12 @@
 import { createSignal } from "solid-js";
 import { createStore } from "solid-js/store";
 import Heart from "lucide-solid/icons/heart";
+import Clock from "lucide-solid/icons/clock";
 
 const RSVP_ENDPOINT =
   import.meta.env["VITE_RSVP_ENDPOINT"] || "http://localhost:8787/rsvp";
 
-const RSVP_ENABLED = import.meta.env["VITE_RSVP_ENABLED"] === "true";
+export const RSVP_ENABLED = import.meta.env["VITE_RSVP_ENABLED"] !== "false";
 
 type Attending = "yes" | "no" | "";
 
@@ -26,16 +27,25 @@ function Rsvp() {
 
   const isAttending = () => form.attending === "yes";
 
+  function autoGrow(el: HTMLTextAreaElement) {
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }
+
+  function fail(msg: string) {
+    setStatus("error");
+    setErrorMsg(msg);
+    document.getElementById("rsvp-error")?.focus();
+  }
+
   async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
     if (!form.fullName.trim()) {
-      setStatus("error");
-      setErrorMsg("Per favore, inserisci nome e cognome.");
+      fail("Per favore, inserisci nome e cognome.");
       return;
     }
     if (!form.attending) {
-      setStatus("error");
-      setErrorMsg("Per favore, conferma se parteciperai o meno.");
+      fail("Per favore, conferma se parteciperai o meno.");
       return;
     }
     setStatus("submitting");
@@ -57,8 +67,9 @@ function Rsvp() {
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
     } catch {
-      setStatus("error");
-      setErrorMsg("Impossibile inviare la conferma. Riprova più tardi.");
+      fail(
+        "Impossibile inviare la conferma. Riprova più tardi o contatta direttamente gli sposi.",
+      );
     }
   }
 
@@ -89,12 +100,29 @@ function Rsvp() {
           <h2 class="mt-3 font-serif text-4xl font-medium md:text-5xl">RSVP</h2>
           <div class="mx-auto mt-5 h-px w-12 bg-accent/50" />
           <p class="mx-auto mt-4 max-w-lg font-sans font-light leading-relaxed text-muted-foreground">
-            Vi chiediamo di darci conferma entro il 15 Febbraio 2027 per
-            organizzare tutto al meglio.
+            {RSVP_ENABLED
+              ? "Vi chiediamo di darci conferma entro il 15 Febbraio 2027 per organizzare tutto al meglio."
+              : "Le conferme apriranno a breve: torna a trovarci presto per rispondere al nostro invito."}
           </p>
         </div>
 
-        {status() === "success" ? (
+        {!RSVP_ENABLED ? (
+          <div
+            role="status"
+            class="rounded-2xl border border-border/80 bg-card p-8 text-center shadow-sm sm:p-10"
+          >
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border/80 text-primary">
+              <Clock class="h-7 w-7 text-primary" />
+            </div>
+            <h3 class="mt-6 font-serif text-2xl font-medium text-foreground">
+              Le conferme non sono ancora aperte
+            </h3>
+            <p class="mt-3 font-sans font-light text-muted-foreground">
+              Riceverai presto un avviso: da questa pagina potrai rispondere al
+              nostro invito.
+            </p>
+          </div>
+        ) : status() === "success" ? (
           <div class="rounded-2xl border border-border/80 bg-card p-8 text-center shadow-sm sm:p-10">
             <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-border/80 text-primary">
               <Heart class="h-7 w-7 text-primary" />
@@ -107,6 +135,7 @@ function Rsvp() {
               festeggiare insieme.
             </p>
             <button
+              type="button"
               onclick={handleReset}
               class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 font-sans text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90"
             >
@@ -121,20 +150,12 @@ function Rsvp() {
           >
             {status() === "error" && (
               <div
+                id="rsvp-error"
+                tabindex="-1"
                 class="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-4 font-sans text-sm text-destructive"
                 role="alert"
               >
                 {errorMsg()}
-              </div>
-            )}
-
-            {!RSVP_ENABLED && (
-              <div
-                role="status"
-                class="mb-6 rounded-lg border border-primary/30 bg-primary/10 p-4 font-sans text-sm text-primary"
-              >
-                A breve potrai confermare la tua presenza. Torna a trovarci
-                presto!
               </div>
             )}
 
@@ -149,9 +170,12 @@ function Rsvp() {
                 <input
                   id="fullName"
                   type="text"
+                  autocomplete="name"
+                  maxLength={100}
+                  aria-invalid={status() === "error" && !form.fullName.trim()}
                   value={form.fullName}
                   onInput={(e) => setForm("fullName", e.currentTarget.value)}
-                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary focus:ring-2 focus:ring-ring"
                   placeholder="Es. Mario Rossi"
                   required
                 />
@@ -167,6 +191,7 @@ function Rsvp() {
                       type="radio"
                       name="attending"
                       value="yes"
+                      aria-invalid={status() === "error" && !form.attending}
                       checked={form.attending === "yes"}
                       onChange={(e) =>
                         setForm("attending", e.currentTarget.value as Attending)
@@ -182,6 +207,7 @@ function Rsvp() {
                       type="radio"
                       name="attending"
                       value="no"
+                      aria-invalid={status() === "error" && !form.attending}
                       checked={form.attending === "no"}
                       onChange={(e) =>
                         setForm("attending", e.currentTarget.value as Attending)
@@ -256,14 +282,17 @@ function Rsvp() {
                 >
                   Età dei bambini ed esigenze
                 </label>
-                <input
+                <textarea
                   id="childrenNotes"
-                  type="text"
+                  rows={1}
+                  maxLength={300}
+                  ref={(el) => queueMicrotask(() => autoGrow(el))}
                   value={form.childrenNotes}
-                  onInput={(e) =>
-                    setForm("childrenNotes", e.currentTarget.value)
-                  }
-                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  onInput={(e) => {
+                    setForm("childrenNotes", e.currentTarget.value);
+                    autoGrow(e.currentTarget);
+                  }}
+                  class="w-full resize-none overflow-hidden rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary focus:ring-2 focus:ring-ring"
                   placeholder="Es. 1 neonato con passeggino, 1 bimbo di 5 anni con seggiolone"
                 />
               </div>
@@ -277,12 +306,15 @@ function Rsvp() {
                 </label>
                 <textarea
                   id="dietaryNotes"
-                  rows={3}
+                  rows={1}
+                  maxLength={500}
+                  ref={(el) => queueMicrotask(() => autoGrow(el))}
                   value={form.dietaryNotes}
-                  onInput={(e) =>
-                    setForm("dietaryNotes", e.currentTarget.value)
-                  }
-                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  onInput={(e) => {
+                    setForm("dietaryNotes", e.currentTarget.value);
+                    autoGrow(e.currentTarget);
+                  }}
+                  class="w-full resize-none overflow-hidden rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary focus:ring-2 focus:ring-ring"
                   placeholder="Facoltativo, es: intolleranza al lattosio, vegetariano..."
                 />
               </div>
@@ -294,12 +326,17 @@ function Rsvp() {
                 >
                   Una canzone che ti farà scatenare in pista
                 </label>
-                <input
+                <textarea
                   id="song"
-                  type="text"
+                  rows={1}
+                  maxLength={150}
+                  ref={(el) => queueMicrotask(() => autoGrow(el))}
                   value={form.song}
-                  onInput={(e) => setForm("song", e.currentTarget.value)}
-                  class="w-full rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-ring"
+                  onInput={(e) => {
+                    setForm("song", e.currentTarget.value);
+                    autoGrow(e.currentTarget);
+                  }}
+                  class="w-full resize-none overflow-hidden rounded-xl border border-input bg-background px-4 py-3 font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary focus:ring-2 focus:ring-ring"
                   placeholder="Facoltativo, titolo e artista"
                 />
               </div>

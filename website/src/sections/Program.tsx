@@ -148,7 +148,7 @@ function Program() {
           <span
             class={`-rotate-6 rounded-xl border-2 border-dashed border-primary/60 bg-background/80 px-6 py-3 font-serif text-3xl font-medium uppercase tracking-[0.2em] text-primary drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] md:px-10 md:py-4 md:text-6xl md:tracking-[0.3em] ${
               slapped()
-                ? "animate-[tape-slap_0.7s_cubic-bezier(0.2,1.6,0.4,1)_both]"
+                ? "animate-[tape-slap_0.7s_cubic-bezier(0.2,0.8,0.4,1)_both]"
                 : "opacity-0"
             }`}
           >

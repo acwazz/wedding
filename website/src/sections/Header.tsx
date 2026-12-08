@@ -6,9 +6,9 @@ import monogramUrl from "@/assets/monogram-transparent.png";
 
 const navLinks = [
   { href: "#programma", label: "Programma" },
+  { href: "#rsvp", label: "RSVP" },
   { href: "#info-utili", label: "Info utili" },
   { href: "#faq", label: "FAQ" },
-  { href: "#rsvp", label: "RSVP" },
 ];
 
 function Header() {
@@ -80,7 +80,7 @@ function Header() {
         aria-label="Navigazione mobile"
         class={`absolute inset-x-0 top-full overflow-hidden px-6 pt-2 backdrop-blur-md transition-all duration-300 ease-out md:hidden ${
           open()
-            ? "max-h-64 border-t border-border/50 bg-background/80 pb-4 opacity-100"
+            ? "max-h-64 border-t border-border/50 bg-background pb-4 opacity-100"
             : "max-h-0 opacity-0"
         }`}
       >
@@ -91,7 +91,7 @@ function Header() {
                 <a
                   href={link.href}
                   onclick={() => setOpen(false)}
-                  class="block rounded-lg px-3 py-3 text-right font-sans text-base font-medium text-foreground/80 transition-colors hover:bg-secondary/40 hover:text-foreground"
+                  class="block rounded-lg px-3 py-3 text-left font-sans text-base font-medium text-foreground/80 transition-colors hover:bg-secondary/40 hover:text-foreground"
                 >
                   {link.label}
                 </a>

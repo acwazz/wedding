@@ -18,9 +18,9 @@ function App() {
       <main>
         <Hero />
         <Program />
+        <Rsvp />
         <InfoUtili />
         <Faq />
-        <Rsvp />
       </main>
       <Footer />
     </>

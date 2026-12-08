@@ -9,27 +9,18 @@ async function open(page: Page) {
   });
 }
 
-test("RSVP form is disabled when built with VITE_RSVP_ENABLED=false", async ({
+test("RSVP shows a 'not open yet' notice instead of the form when built with VITE_RSVP_ENABLED=false", async ({
   page,
 }) => {
   await open(page);
-  await expect(page.getByRole("status")).toContainText(
-    "A breve potrai confermare la tua presenza. Torna a trovarci presto!",
+  await expect(page.locator("#rsvp")).toContainText(
+    "Le conferme apriranno a breve",
   );
-  await expect(page.locator("#fullName")).toBeDisabled();
-  await expect(page.locator("#adults")).toBeDisabled();
-  await expect(page.locator("#children")).toBeDisabled();
-  await expect(page.locator("#childrenNotes")).toBeDisabled();
-  await expect(page.locator("#dietaryNotes")).toBeDisabled();
-  await expect(page.locator("#song")).toBeDisabled();
-  await expect(
-    page.locator('input[name="attending"][value="yes"]'),
-  ).toBeDisabled();
-  await expect(
-    page.locator('input[name="attending"][value="no"]'),
-  ).toBeDisabled();
-  await expect(
-    page.getByRole("button", { name: "Invia conferma" }),
-  ).toBeDisabled();
+  await expect(page.locator("#rsvp [role=status]")).toContainText(
+    "Le conferme non sono ancora aperte",
+  );
+  await expect(page.locator("#rsvp form")).toHaveCount(0);
+  await expect(page.locator("#fullName")).toHaveCount(0);
   await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator('#hero a[href="#rsvp"]')).toHaveCount(0);
 });

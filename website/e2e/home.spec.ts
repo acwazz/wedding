@@ -150,7 +150,7 @@ test("RSVP backend failure shows error", async ({ page }) => {
   await page.locator('input[name="attending"][value="no"]').check();
   await page.getByRole("button", { name: "Invia conferma" }).click();
   await expect(page.getByRole("alert")).toContainText(
-    "Impossibile inviare la conferma. Riprova più tardi.",
+    "Impossibile inviare la conferma. Riprova più tardi o contatta direttamente gli sposi.",
   );
 });
 
@@ -193,7 +193,7 @@ test("declining disables adults and children selects", async ({ page }) => {
   await expect(children).toBeDisabled();
 });
 
-test("hero date and venue stay on a single line across resolutions", async ({
+test("hero date and venue fit the viewport, on one line from sm up", async ({
   page,
 }) => {
   for (const size of [
@@ -215,8 +215,9 @@ test("hero date and venue stay on a single line across resolutions", async ({
       const tops = Array.from(range.getClientRects()).map((r) => r.top);
       if (tops.length === 0) return false;
       const verticalSpread = Math.max(...tops) - Math.min(...tops);
+      const wide = window.innerWidth >= 640;
       return (
-        verticalSpread < 6 &&
+        (!wide || verticalSpread < 6) &&
         p.scrollWidth <= p.clientWidth + 1 &&
         p.getBoundingClientRect().right <= document.documentElement.clientWidth
       );
